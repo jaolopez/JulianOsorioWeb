@@ -52,11 +52,16 @@ export default async function GastronomiaPagina() {
             <h2 data-titular className="display mt-6 text-[clamp(2.75rem,5vw,5rem)]">
               {e.titulo}
             </h2>
-            {e.descripcion && (
-              <p data-aparecer className="mt-6 text-[1.0625rem] leading-relaxed text-ceniza">
-                {e.descripcion}
-              </p>
-            )}
+            {e.descripcion &&
+              // Un renglón vacío en el Studio separa párrafos.
+              e.descripcion
+                .split(/\n\s*\n/)
+                .filter((p) => p.trim())
+                .map((p, k) => (
+                  <p key={k} data-aparecer className="mt-6 whitespace-pre-line text-[1.0625rem] leading-relaxed text-ceniza">
+                    {p.trim()}
+                  </p>
+                ))}
             {e.menu.length > 0 && (
               <ul data-aparecer className="mt-10 border-t border-linea">
                 {e.menu.map((plato, k) => (
