@@ -77,7 +77,13 @@ export const experiencia = defineType({
     defineField({ name: "titulo", title: "Título", type: "string", validation: (r) => r.required() }),
     campoFecha(),
     defineField({ name: "lugar", title: "Lugar", type: "string" }),
-    defineField({ name: "descripcion", title: "Descripción", type: "text", rows: 4 }),
+    defineField({
+      name: "descripcion",
+      title: "Descripción",
+      type: "text",
+      rows: 8,
+      description: "Un renglón vacío separa párrafos (sirve para la historia y la receta).",
+    }),
     defineField({
       name: "menu",
       title: "Menú",
