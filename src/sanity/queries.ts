@@ -95,8 +95,10 @@ export async function getAjustes(): Promise<Ajustes> {
   cacheLife("hours");
   cacheTag("ajustes");
   const doc = await consultar<Partial<Ajustes>>("ajustes", `*[_id == "ajustes"][0]{ correo, whatsapp, ciudad, redes, descripcion }`);
+  // Sin Sanity se usa el respaldo; con Sanity, lo vacío queda vacío.
+  if (!doc) return respaldo.AJUSTES;
   const d = limpio(doc);
-  return { ...respaldo.AJUSTES, ...d, redes: limpio(d.redes) };
+  return { descripcion: "", ...d, redes: limpio(d.redes) };
 }
 
 export async function getPortada(): Promise<Portada> {
@@ -115,13 +117,16 @@ export async function getPortada(): Promise<Portada> {
   const { destacado, textoDestacado, ...d } = limpio(
     doc as (Partial<Portada> & { destacado?: { tipo: "album" | "cancion"; titulo?: string; archivo?: string }; textoDestacado?: string }) | null
   );
-  // Cada mundo toma lo que se haya cargado en el Studio y completa el resto con el respaldo.
-  const mundos = respaldo.PORTADA.mundos.map((m) => {
-    const delStudio = d.mundos?.find((x) => x.clave === m.clave);
-    return { ...m, ...limpio(delStudio) };
+  if (!doc) return respaldo.PORTADA;
+  // Las cuatro puertas van siempre, en su orden; la frase y la foto son las del Studio.
+  const mundos = respaldo.PORTADA.mundos.map(({ clave }) => {
+    const delStudio = limpio(d.mundos?.find((x) => x.clave === clave));
+    return { frase: "", ...delStudio, clave };
   });
   return {
-    ...respaldo.PORTADA,
+    titular: "",
+    bajada: "",
+    manifiesto: "",
     ...d,
     mundos,
     ...(destacado
@@ -138,13 +143,9 @@ export async function getAcerca(): Promise<Acerca> {
   cacheLife("hours");
   cacheTag("acerca");
   const doc = await consultar<Partial<Acerca>>("acerca", `*[_id == "acerca"][0]{ ${foto("retrato")}, intro, bio, hitos[]{anio, texto} }`);
+  if (!doc) return respaldo.ACERCA;
   const d = limpio(doc);
-  return {
-    ...respaldo.ACERCA,
-    ...d,
-    bio: d.bio?.length ? d.bio : respaldo.ACERCA.bio,
-    hitos: d.hitos?.length ? d.hitos : respaldo.ACERCA.hitos,
-  };
+  return { intro: "", bio: [], hitos: [], ...d };
 }
 
 /* --- Música --- */

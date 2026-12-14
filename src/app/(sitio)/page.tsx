@@ -7,7 +7,6 @@ import MusicaDestacada from "@/components/inicio/MusicaDestacada";
 import PoemaDestacado from "@/components/inicio/PoemaDestacado";
 import Quien from "@/components/inicio/Quien";
 import Escena from "@/components/movimiento/Escena";
-import { FOTOS } from "@/lib/contenido";
 import { pistasDe } from "@/lib/pistas";
 import {
   getAcerca,
@@ -65,7 +64,7 @@ export default async function Inicio() {
         pistas={album ? pistasDe(album) : []}
         disco={album?.titulo}
       />
-      <Manifiesto texto={portada.manifiesto} foto={portada.fotoManifiesto ?? FOTOS.concierto} />
+      <Manifiesto texto={portada.manifiesto} foto={portada.fotoManifiesto} />
       <Quien acerca={acerca} ajustes={ajustes} />
       {album && <MusicaDestacada album={album} funda={album.tipo === "sencillo" ? undefined : fotoMusica} />}
       {texto && <PoemaDestacado texto={texto} />}

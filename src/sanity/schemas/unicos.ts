@@ -68,7 +68,7 @@ export const portada = defineType({
       rows: 4,
       description: "Párrafo que se ilumina palabra por palabra al bajar por la página.",
     }),
-    campoFoto("fotoManifiesto", "Foto del manifiesto", "La foto pequeña que acompaña al manifiesto. Si queda vacía se usa la de siempre."),
+    campoFoto("fotoManifiesto", "Foto del manifiesto", "La foto pequeña que acompaña al manifiesto. Si queda vacía no se muestra foto."),
     defineField({
       name: "albumDestacado",
       title: "Música destacada",
@@ -81,7 +81,7 @@ export const portada = defineType({
       title: "Texto destacado",
       type: "reference",
       to: [{ type: "texto" }],
-      description: "El poema o texto que se muestra en la portada.",
+      description: "El poema o texto que se muestra en la portada. Si queda vacío se muestra el más reciente.",
     }),
     defineField({
       name: "mundos",
