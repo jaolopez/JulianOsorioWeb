@@ -37,6 +37,8 @@ export const cancion = defineType({
   name: "cancion",
   icon: PlayIcon,
   title: "Canción",
+  description:
+    "Canción suelta (sencillo) que no es parte de un disco. Sale en Música, en la lista «Canciones», con su carátula y letra. Las canciones de un disco se suben dentro del disco.",
   type: "document",
   fields: [
     defineField({
@@ -73,6 +75,7 @@ export const cancion = defineType({
 export const album = defineType({
   name: "album",
   title: "Disco",
+  description: "Álbum o EP con sus canciones, letras y portada. Sale en Música y el que se elija en Portada aparece en el inicio.",
   type: "document",
   fields: [
     defineField({ name: "titulo", title: "Nombre del disco", type: "string", validation: (r) => r.required() }),
@@ -148,6 +151,7 @@ export const video = defineType({
   name: "video",
   icon: VideoIcon,
   title: "Video",
+  description: "Video de YouTube. Basta con pegar el enlace: sale en Música, en la sección «Videos».",
   type: "document",
   fields: [
     defineField({
