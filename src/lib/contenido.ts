@@ -3,7 +3,6 @@ import type {
   Acerca,
   Ajustes,
   Album,
-  Evento,
   Experiencia,
   Foto,
   Galeria,
@@ -129,8 +128,6 @@ export const ALBUMES: Album[] = [
 export const SENCILLOS: Album[] = [];
 
 export const VIDEOS: Video[] = [];
-
-export const EVENTOS: Evento[] = [];
 
 export const TEXTOS: (Texto & { muestra?: boolean })[] = [
   {

@@ -4,7 +4,7 @@ import { sanityConectado } from "./env";
 import * as respaldo from "@/lib/contenido";
 import { tituloDeArchivo } from "@/lib/pistas";
 import { conSlugs, slugificar } from "@/lib/slug";
-import type { Acerca, Ajustes, Album, Evento, Experiencia, Foto, Galeria, Portada, Texto, Video } from "@/lib/tipos";
+import type { Acerca, Ajustes, Album, Experiencia, Foto, Galeria, Portada, Texto, Video } from "@/lib/tipos";
 import { idYoutube } from "@/lib/youtube";
 
 /**
@@ -219,26 +219,6 @@ async function tituloEnYoutube(id: string) {
   } catch {
     return null;
   }
-}
-
-export async function getEventos(): Promise<Evento[]> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag("evento");
-  const docs = await consultar<Evento[]>(
-    "evento",
-    `*[_type == "evento"] | order(fecha asc){ "id": _id, titulo, fecha, lugar, ciudad, enlace }`
-  );
-  return docs ?? respaldo.EVENTOS;
-}
-
-/** Fechas que todavía no pasaron. El corte se recalcula cada hora junto con la caché. */
-export async function getProximosEventos(): Promise<Evento[]> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag("evento");
-  const ahora = Date.now() - 6 * 3600 * 1000; // el evento de hoy sigue visible unas horas después de empezar
-  return (await getEventos()).filter((e) => new Date(e.fecha).getTime() >= ahora);
 }
 
 /* --- Escritura --- */

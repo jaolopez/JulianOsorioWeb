@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Escena from "@/components/movimiento/Escena";
-import Agenda from "@/components/musica/Agenda";
 import Disco from "@/components/musica/Disco";
 import Enlaces from "@/components/musica/Enlaces";
 import ListaCanciones from "@/components/musica/ListaCanciones";
@@ -8,7 +7,7 @@ import VideoYoutube from "@/components/musica/VideoYoutube";
 import Encabezado from "@/components/ui/Encabezado";
 import { MUNDOS } from "@/lib/mundos";
 import type { Album } from "@/lib/tipos";
-import { getAlbumes, getPortada, getProximosEventos, getSencillos, getVideos } from "@/sanity/queries";
+import { getAlbumes, getPortada, getSencillos, getVideos } from "@/sanity/queries";
 
 export const metadata: Metadata = {
   title: "Música",
@@ -17,14 +16,13 @@ export const metadata: Metadata = {
 
 /**
  * Toda la música en una página: canciones sueltas, discos (con sus letras),
- * videos y fechas. Cada disco y cada canción se enlaza con #.
+ * y videos. Cada disco y cada canción se enlaza con #.
  */
 export default async function MusicaPagina() {
-  const [albumes, sencillos, videos, eventos, portada] = await Promise.all([
+  const [albumes, sencillos, videos, portada] = await Promise.all([
     getAlbumes(),
     getSencillos(),
     getVideos(),
-    getProximosEventos(),
     getPortada(),
   ]);
   const m = MUNDOS.musica;
@@ -110,7 +108,6 @@ export default async function MusicaPagina() {
         </section>
       )}
 
-      <Agenda eventos={eventos} titulo="Próximas fechas" />
       <Escena />
     </main>
   );

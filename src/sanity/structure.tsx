@@ -1,5 +1,4 @@
 import { BookIcon } from "@sanity/icons/Book";
-import { CalendarIcon } from "@sanity/icons/Calendar";
 import { EnvelopeIcon } from "@sanity/icons/Envelope";
 import { HomeIcon } from "@sanity/icons/Home";
 import { ImagesIcon } from "@sanity/icons/Images";
@@ -55,7 +54,6 @@ export const structure: StructureResolver = (S) =>
       lista(S, "cancion", "Canciones", PlayIcon),
       lista(S, "album", "Discos", DiscoIcon),
       lista(S, "video", "Videos", VideoIcon),
-      lista(S, "evento", "Fechas de conciertos", CalendarIcon),
 
       S.divider().title("Escritura · Fotografía · Gastronomía"),
       lista(S, "texto", "Textos y poemas", BookIcon),

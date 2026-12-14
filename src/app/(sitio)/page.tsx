@@ -7,7 +7,6 @@ import MusicaDestacada from "@/components/inicio/MusicaDestacada";
 import PoemaDestacado from "@/components/inicio/PoemaDestacado";
 import Quien from "@/components/inicio/Quien";
 import Escena from "@/components/movimiento/Escena";
-import Agenda from "@/components/musica/Agenda";
 import { FOTOS } from "@/lib/contenido";
 import { pistasDe } from "@/lib/pistas";
 import {
@@ -17,7 +16,6 @@ import {
   getExperiencias,
   getGalerias,
   getPortada,
-  getProximosEventos,
   getSencillos,
   getTextos,
 } from "@/sanity/queries";
@@ -27,7 +25,7 @@ import {
  * al bajar, quién es y un adelanto de cada mundo.
  */
 export default async function Inicio() {
-  const [portada, ajustes, acerca, albumes, sencillos, textos, galerias, experiencias, eventos] = await Promise.all([
+  const [portada, ajustes, acerca, albumes, sencillos, textos, galerias, experiencias] = await Promise.all([
     getPortada(),
     getAjustes(),
     getAcerca(),
@@ -36,7 +34,6 @@ export default async function Inicio() {
     getTextos(),
     getGalerias(),
     getExperiencias(),
-    getProximosEventos(),
   ]);
 
   // Lo que suena desde el inicio: lo elegido en el Studio, o el disco más reciente.
@@ -71,7 +68,6 @@ export default async function Inicio() {
       <Manifiesto texto={portada.manifiesto} foto={portada.fotoManifiesto ?? FOTOS.concierto} />
       <Quien acerca={acerca} ajustes={ajustes} />
       {album && <MusicaDestacada album={album} funda={album.tipo === "sencillo" ? undefined : fotoMusica} />}
-      <Agenda eventos={eventos.slice(0, 4)} titulo="Próximas fechas" />
       {texto && <PoemaDestacado texto={texto} />}
       {tira.length > 0 && <LuzDetenida items={tira} />}
       {mesa && <Mesa experiencia={mesa} frase={fraseMesa} />}

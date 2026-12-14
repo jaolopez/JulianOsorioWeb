@@ -1,4 +1,3 @@
-import { CalendarIcon } from "@sanity/icons/Calendar";
 import { PlayIcon } from "@sanity/icons/Play";
 import { VideoIcon } from "@sanity/icons/Video";
 import { createElement } from "react";
@@ -182,27 +181,4 @@ export const video = defineType({
       };
     },
   },
-});
-
-/** Fecha de concierto o presentación. */
-export const evento = defineType({
-  name: "evento",
-  icon: CalendarIcon,
-  title: "Fecha en agenda",
-  type: "document",
-  fields: [
-    defineField({ name: "titulo", title: "Nombre", type: "string", validation: (r) => r.required() }),
-    defineField({
-      name: "fecha",
-      title: "Fecha y hora",
-      type: "datetime",
-      options: { dateFormat: "D [de] MMMM [de] YYYY", timeFormat: "h:mm a" },
-      validation: (r) => r.required(),
-    }),
-    defineField({ name: "lugar", title: "Lugar", type: "string", description: "Ej: Teatro Pablo Tobón Uribe" }),
-    defineField({ name: "ciudad", title: "Ciudad", type: "string" }),
-    defineField({ name: "enlace", title: "Enlace de entradas o información", type: "url" }),
-  ],
-  orderings: [{ title: "Próximas primero", name: "fechaAsc", by: [{ field: "fecha", direction: "asc" }] }],
-  preview: { select: { title: "titulo", subtitle: "fecha" } },
 });

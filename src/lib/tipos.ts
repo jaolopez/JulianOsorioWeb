@@ -72,15 +72,6 @@ export type Album = {
 
 export type Video = { id: string; titulo: string; fecha: string; descripcion?: string };
 
-export type Evento = {
-  id: string;
-  titulo: string;
-  fecha: string;
-  lugar?: string;
-  ciudad?: string;
-  enlace?: string;
-};
-
 export type Texto = {
   slug: string;
   titulo: string;
