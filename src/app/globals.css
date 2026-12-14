@@ -159,11 +159,19 @@ html.lenis body {
   -webkit-text-fill-color: transparent;
 }
 
-/* Líneas de SplitText con máscara: el texto sube desde abajo de su renglón. */
-.linea-mascara {
+/*
+ * Líneas de SplitText con máscara: el texto sube desde abajo de su renglón.
+ * GSAP nombra la máscara `${linesClass}-mask`. Con el interlineado apretado de
+ * `display` (0.86) los descendentes (¿ g p y) y los paréntesis salen del renglón
+ * y la máscara los cortaba: se agranda el recorte sin mover el texto.
+ */
+.linea-mask {
   overflow: clip;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  padding-block: 0.06em 0.24em;
+  margin-block: -0.06em -0.24em;
+  /* La cursiva se inclina hacia la derecha. */
+  padding-inline: 0.06em 0.12em;
+  margin-inline: -0.06em -0.12em;
 }
 
 /* La entrada sólo se pinta la primera vez y sólo con JavaScript. */
