@@ -77,9 +77,26 @@ export default function Visor({ fotos, titulo }: { fotos: TFoto[]; titulo: strin
 
   return (
     <>
-      <ul className="columns-1 gap-4 sm:columns-2 lg:columns-3 [&>li]:mb-4">
+      {/*
+        Filas justificadas: cada foto crece en proporción a su ancho/alto, así
+        todas las de una fila quedan a la misma altura y la fila llena el ancho
+        sin recortar. `--fila` es la altura aproximada de cada fila; el tope de
+        ancho evita que una foto sola en la última fila se agigante.
+      */}
+      <ul className="flex flex-wrap gap-4 [--fila:9rem] sm:[--fila:12rem] lg:[--fila:15rem]">
         {fotos.map((f, i) => (
-          <li key={`${f.src}-${i}`} data-aparecer className="break-inside-avoid">
+          <li
+            key={`${f.src}-${i}`}
+            data-aparecer
+            className="max-w-[calc(var(--r)*var(--fila)*2.5)] min-w-0"
+            style={
+              {
+                "--r": f.ancho && f.alto ? f.ancho / f.alto : 1.5,
+                flexGrow: f.ancho && f.alto ? f.ancho / f.alto : 1.5,
+                flexBasis: "calc(var(--r) * var(--fila))",
+              } as React.CSSProperties
+            }
+          >
             <button
               type="button"
               data-cursor="Ampliar"
@@ -88,7 +105,7 @@ export default function Visor({ fotos, titulo }: { fotos: TFoto[]; titulo: strin
               style={{ aspectRatio: `${f.ancho} / ${f.alto}` }}
               aria-label={`Ampliar foto ${i + 1} de ${fotos.length}${f.alt ? `: ${f.alt}` : ""}`}
             >
-              <Foto foto={f} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-1000 ease-[var(--ease-expo)] group-hover:scale-105" />
+              <Foto foto={f} fill sizes="(min-width: 1024px) 50vw, (min-width: 640px) 66vw, 100vw" className="object-cover transition-transform duration-1000 ease-[var(--ease-expo)] group-hover:scale-105" />
             </button>
             {f.pie && <p className="kicker mt-3 text-humo">{f.pie}</p>}
           </li>
