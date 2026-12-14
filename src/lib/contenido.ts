@@ -82,22 +82,30 @@ export const PORTADA: Portada = {
   mundos: [
     {
       clave: "musica",
+      lema: "Paisajes sonoros",
+      cursiva: "en vivo y en disco",
       frase:
         "Las guitarras, las letras, las melodías y todos esos elementos que se suman para seguir haciendo eso que estremece al ser humano al ser escuchado.",
       foto: FOTOS.escenario,
     },
     {
       clave: "escritura",
+      lema: "Palabra de artista",
+      cursiva: "prosa y verso",
       frase: "Desde la palabra que se escribe en prosa, en verso, que fecunda la mente y trae los significados.",
       foto: FOTOS.cuaderno,
     },
     {
       clave: "fotografia",
+      lema: "La luz detenida",
+      cursiva: "la luz detenida",
       frase: "Una imagen que compromete la visual, un momento que se queda en la memoria.",
       foto: FOTOS.luna,
     },
     {
       clave: "gastronomia",
+      lema: "Legado artesanal",
+      cursiva: "la mesa compartida",
       frase:
         "Desde la cocina y #experienciasoneto se han creado espacios para compartir entre amigos, algunos tragos y buena música.",
       foto: FOTOS.mesa,

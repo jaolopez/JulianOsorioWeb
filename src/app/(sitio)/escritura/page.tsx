@@ -13,11 +13,11 @@ export const metadata: Metadata = {
 export default async function EscrituraPagina() {
   const [textos, portada] = await Promise.all([getTextos(), getPortada()]);
   const m = MUNDOS.escritura;
-  const frase = portada.mundos.find((x) => x.clave === "escritura")?.frase;
+  const pagina = portada.mundos.find((x) => x.clave === "escritura");
 
   return (
     <main style={{ "--tono": m.tono } as React.CSSProperties}>
-      <Encabezado rotulo={`${m.numero} · ${m.lema}`} titulo="Escritura" cursiva="prosa y verso" bajada={frase} tono={m.tono} />
+      <Encabezado rotulo={[m.numero, pagina?.lema].filter(Boolean).join(" · ")} titulo="Escritura" cursiva={pagina?.cursiva} bajada={pagina?.frase} tono={m.tono} />
       {textos.length ? (
         <IndiceTextos textos={textos} />
       ) : (

@@ -20,11 +20,11 @@ export const metadata: Metadata = {
 export default async function FotografiaPagina() {
   const [galerias, portada] = await Promise.all([getGalerias(), getPortada()]);
   const m = MUNDOS.fotografia;
-  const frase = portada.mundos.find((x) => x.clave === "fotografia")?.frase;
+  const pagina = portada.mundos.find((x) => x.clave === "fotografia");
 
   return (
     <main style={{ "--tono": m.tono } as React.CSSProperties}>
-      <Encabezado rotulo={`${m.numero} · ${m.lema}`} titulo="Fotografía" cursiva="la luz detenida" bajada={frase} tono={m.tono}>
+      <Encabezado rotulo={[m.numero, pagina?.lema].filter(Boolean).join(" · ")} titulo="Fotografía" cursiva={pagina?.cursiva} bajada={pagina?.frase} tono={m.tono}>
         {galerias.length > 1 && (
           <nav aria-label="Galerías" className="md:col-span-12">
             <ul data-aparecer className="flex flex-wrap gap-2">

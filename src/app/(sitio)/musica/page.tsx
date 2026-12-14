@@ -26,8 +26,8 @@ export default async function MusicaPagina() {
     getPortada(),
   ]);
   const m = MUNDOS.musica;
-  const frase = portada.mundos.find((x) => x.clave === "musica")?.frase;
-  const funda = portada.mundos.find((x) => x.clave === "musica")?.foto;
+  const pagina = portada.mundos.find((x) => x.clave === "musica");
+  const funda = pagina?.foto;
 
   // Las canciones sueltas se escuchan como una sola lista, cada una con su carátula.
   const sueltas: Album | null = sencillos.length
@@ -36,7 +36,7 @@ export default async function MusicaPagina() {
 
   return (
     <main style={{ "--tono": m.tono } as React.CSSProperties}>
-      <Encabezado rotulo={`${m.numero} · ${m.lema}`} titulo="Música" cursiva="en vivo y en disco" bajada={frase} tono={m.tono} />
+      <Encabezado rotulo={[m.numero, pagina?.lema].filter(Boolean).join(" · ")} titulo="Música" cursiva={pagina?.cursiva} bajada={pagina?.frase} tono={m.tono} />
 
       {sueltas && (
         <section id="canciones" className="contenedor scroll-mt-[var(--barra)] border-t border-linea py-20 md:py-28" aria-labelledby="canciones-titulo">

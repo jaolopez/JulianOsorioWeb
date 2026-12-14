@@ -153,7 +153,7 @@ export default function Hero({
                     <span className="display block text-[clamp(1.75rem,7.6vw,2.6rem)] text-hueso transition-colors duration-500 group-hover:italic group-hover:text-[var(--tono)] lg:text-[clamp(2rem,2.9vw,3.4rem)]">
                       {d.nombre}
                     </span>
-                    <span className="kicker mt-2 block text-[0.5625rem] text-ceniza lg:mt-3 lg:text-[0.625rem]">{d.lema}</span>
+                    <span className="kicker mt-2 block text-[0.5625rem] text-ceniza lg:mt-3 lg:text-[0.625rem]">{m.lema}</span>
                   </span>
                 </Link>
               </li>

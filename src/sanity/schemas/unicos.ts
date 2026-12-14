@@ -83,40 +83,54 @@ export const portada = defineType({
       to: [{ type: "texto" }],
       description: "El poema o texto que se muestra en la portada. Si queda vacío se muestra el más reciente.",
     }),
-    defineField({
-      name: "mundos",
-      title: "Los cuatro mundos",
-      type: "array",
-      description: "Foto y frase de cada sección en las cuatro puertas del inicio. Deben ser cuatro, en el orden en que aparecen.",
-      validation: (r) => r.max(4),
-      of: [
-        defineArrayMember({
-          type: "object",
-          name: "mundo",
-          fields: [
-            defineField({
-              name: "clave",
-              title: "Sección",
-              type: "string",
-              options: {
-                list: [
-                  { title: "Música", value: "musica" },
-                  { title: "Escritura", value: "escritura" },
-                  { title: "Fotografía", value: "fotografia" },
-                  { title: "Gastronomía", value: "gastronomia" },
-                ],
-              },
-              validation: (r) => r.required(),
-            }),
-            defineField({ name: "frase", title: "Frase", type: "text", rows: 2 }),
-            campoFoto("foto", "Foto"),
-          ],
-          preview: { select: { title: "clave", subtitle: "frase", media: "foto" } },
-        }),
-      ],
-    }),
   ],
   preview: { prepare: () => ({ title: "Portada" }) },
+});
+
+const NOMBRES = { musica: "Música", escritura: "Escritura", fotografia: "Fotografía", gastronomia: "Gastronomía" } as const;
+
+/**
+ * «Textos de la página» de cada sección del menú: lo que se lee arriba de la
+ * página y la foto de su puerta en el inicio. Hay uno por sección, con id fijo
+ * (`pagina-musica`, …): no se crean ni se borran.
+ */
+export const pagina = defineType({
+  name: "pagina",
+  title: "Textos de la página",
+  type: "document",
+  fields: [
+    defineField({ name: "clave", title: "Sección", type: "string", hidden: true, readOnly: true }),
+    defineField({
+      name: "lema",
+      title: "Lema",
+      type: "string",
+      description: "Rótulo pequeño arriba de la página y en su puerta del inicio. Ej: «Paisajes sonoros».",
+      validation: (r) => r.max(40),
+    }),
+    defineField({
+      name: "cursiva",
+      title: "Frase en cursiva",
+      type: "string",
+      description: "Segunda línea del título grande de la página, en cursiva. Ej: «prosa y verso».",
+      validation: (r) => r.max(40),
+    }),
+    defineField({
+      name: "frase",
+      title: "Presentación",
+      type: "text",
+      rows: 3,
+      description: "Párrafo corto bajo el título de la página. En Gastronomía también acompaña el bloque de la mesa en el inicio.",
+    }),
+    campoFoto(
+      "foto",
+      "Foto de la puerta en el inicio",
+      "La foto de esta sección en las cuatro puertas de la portada. En Música también es la funda del primer disco."
+    ),
+  ],
+  preview: {
+    select: { clave: "clave" },
+    prepare: ({ clave }) => ({ title: `Textos de la página · ${NOMBRES[clave as keyof typeof NOMBRES] ?? ""}` }),
+  },
 });
 
 /** «Acerca de mí»: la sección del inicio que cuenta quién es Julián. */

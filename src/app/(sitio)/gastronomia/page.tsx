@@ -20,11 +20,11 @@ const resto = (e: Experiencia) => e.fotos.filter((f) => f.src !== e.portada?.src
 export default async function GastronomiaPagina() {
   const [experiencias, portada] = await Promise.all([getExperiencias(), getPortada()]);
   const m = MUNDOS.gastronomia;
-  const frase = portada.mundos.find((x) => x.clave === "gastronomia")?.frase;
+  const pagina = portada.mundos.find((x) => x.clave === "gastronomia");
 
   return (
     <main style={{ "--tono": m.tono } as React.CSSProperties}>
-      <Encabezado rotulo={`${m.numero} · ${m.lema}`} titulo="Gastronomía" cursiva="la mesa compartida" bajada={frase} tono={m.tono} />
+      <Encabezado rotulo={[m.numero, pagina?.lema].filter(Boolean).join(" · ")} titulo="Gastronomía" cursiva={pagina?.cursiva} bajada={pagina?.frase} tono={m.tono} />
 
       <Marquesina className="border-y border-linea py-6 text-ambar" velocidad={35}>
         <span className="display texto-hueco px-[0.3em] text-[clamp(3rem,8vw,8rem)] italic">#experienciasoneto</span>

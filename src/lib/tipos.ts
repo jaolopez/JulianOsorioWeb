@@ -30,7 +30,8 @@ export type Ajustes = {
   descripcion: string;
 };
 
-export type MundoPortada = { clave: ClaveMundo; frase: string; foto?: Foto };
+/** «Textos de la página» de cada sección: arriba de la página y en su puerta del inicio. */
+export type MundoPortada = { clave: ClaveMundo; lema: string; cursiva: string; frase: string; foto?: Foto };
 
 export type Portada = {
   titular: string;

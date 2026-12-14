@@ -104,24 +104,25 @@ export async function getAjustes(): Promise<Ajustes> {
 export async function getPortada(): Promise<Portada> {
   "use cache";
   cacheLife("hours");
-  cacheTag("portada");
+  cacheTag("portada", "pagina");
   const doc = await consultar<Partial<Portada>>(
     "portada",
     `*[_id == "portada"][0]{
       titular, bajada, manifiesto, ${foto("fotoManifiesto")},
       "destacado": albumDestacado->{ "tipo": _type, titulo, "archivo": audio.asset->originalFilename },
       "textoDestacado": textoDestacado->titulo,
-      "mundos": mundos[]{ clave, frase, ${foto("foto")} }
+      "mundos": *[_type == "pagina"]{ clave, lema, cursiva, frase, ${foto("foto")} }
     }`
   );
   const { destacado, textoDestacado, ...d } = limpio(
     doc as (Partial<Portada> & { destacado?: { tipo: "album" | "cancion"; titulo?: string; archivo?: string }; textoDestacado?: string }) | null
   );
   if (!doc) return respaldo.PORTADA;
-  // Las cuatro puertas van siempre, en su orden; la frase y la foto son las del Studio.
-  const mundos = respaldo.PORTADA.mundos.map(({ clave }) => {
-    const delStudio = limpio(d.mundos?.find((x) => x.clave === clave));
-    return { frase: "", ...delStudio, clave };
+  // Las cuatro secciones van siempre, en el orden del menú. Cada una toma sus
+  // «Textos de la página» del Studio; sólo si ese documento no existe se usa el respaldo.
+  const mundos = respaldo.PORTADA.mundos.map((r) => {
+    const delStudio = d.mundos?.find((x) => x.clave === r.clave);
+    return delStudio ? { lema: "", cursiva: "", frase: "", ...limpio(delStudio), clave: r.clave } : r;
   });
   return {
     titular: "",
