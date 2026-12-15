@@ -41,9 +41,9 @@ export default function Hero({
     () => {
       if (sinMovimiento()) return;
       const el = raiz.current!;
-      const partes = SplitText.create(el.querySelectorAll("[data-hero-linea]"), { type: "chars", mask: "chars" });
+      const partes = SplitText.create(el.querySelectorAll("[data-hero-linea]"), { type: "chars", mask: "chars", charsClass: "letra" });
       const puertas = el.querySelectorAll<HTMLElement>("[data-puerta]");
-      gsap.set(partes.chars, { yPercent: 110 });
+      gsap.set(partes.chars, { yPercent: 160 });
       gsap.set("[data-hero-sube]", { opacity: 0, y: 24 });
       gsap.set(puertas, { clipPath: "inset(100% 0% 0% 0%)" });
       gsap.set(el.querySelectorAll("[data-puerta-foto]"), { scale: 1.35 });

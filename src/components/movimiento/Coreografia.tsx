@@ -56,7 +56,7 @@ export default function Coreografia() {
             autoSplit: true,
             onSplit: (s) =>
               gsap.from(s.lines, {
-                yPercent: 140,
+                yPercent: 160,
                 rotate: 2,
                 duration: 1.4,
                 stagger: 0.09,
@@ -74,7 +74,7 @@ export default function Coreografia() {
             autoSplit: true,
             onSplit: (s) =>
               gsap.from(s.chars, {
-                yPercent: 140,
+                yPercent: 160,
                 duration: 1.6,
                 stagger: { each: 0.035, from: el.hasAttribute("data-letras-centro") ? "center" : "start" },
                 delay: Number(el.dataset.retraso ?? 0),

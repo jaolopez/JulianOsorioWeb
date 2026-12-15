@@ -167,11 +167,21 @@ html.lenis body {
  */
 .linea-mask {
   overflow: clip;
-  padding-block: 0.06em 0.24em;
-  margin-block: -0.06em -0.24em;
+  /* Arriba: tildes y astas (Á, Í, l). Abajo: descendentes. */
+  padding-block: 0.2em 0.24em;
+  margin-block: -0.2em -0.24em;
   /* La cursiva se inclina hacia la derecha. */
   padding-inline: 0.06em 0.12em;
   margin-inline: -0.06em -0.12em;
+}
+
+/* Lo mismo para el nombre de la portada, que entra letra por letra: cada
+   letra lleva su propia máscara y sin margen se cortaban la tilde de «Julián»
+   y la inclinación de «Osorio». */
+.letra-mask {
+  overflow: clip;
+  padding: 0.2em 0.12em 0.24em 0.06em;
+  margin: -0.2em -0.12em -0.24em -0.06em;
 }
 
 /* La entrada sólo se pinta la primera vez y sólo con JavaScript. */
